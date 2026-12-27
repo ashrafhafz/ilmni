@@ -255,18 +255,19 @@ p code,li code{background:#eef2f8; border:1px solid #dbe2ec; border-radius:6px; 
 .video__frame video{display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000}
 .video .note{color:#cdd8e6; margin:10px 2px 0; font-size:.86rem}
 
-
 /* ===== persistent WhatsApp contact action ===== */
-.whatsapp-contact{
-  position:fixed; left:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); z-index:60;
-  display:inline-flex; align-items:center; gap:8px; min-height:52px; max-width:calc(100vw - 28px);
-  padding:9px 16px; border:2px solid rgba(255,255,255,.9); border-radius:999px;
-  background:#075e54; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,.28);
-  font-size:.9rem; font-weight:800; line-height:1.3; white-space:nowrap; text-decoration:none;
-  direction:rtl; touch-action:manipulation;
+.topbar__contact{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px;
+  padding:6px 14px; border:1px solid rgba(255,255,255,.68); border-radius:999px;
+  background:#075e54; color:#fff; box-shadow:0 3px 12px rgba(0,0,0,.2);
+  font-size:.84rem; font-weight:800; line-height:1.25; white-space:nowrap; text-decoration:none;
+  touch-action:manipulation; direction:rtl;
 }
-.whatsapp-contact:hover{background:#064f48; color:#fff; text-decoration:none}
-.whatsapp-contact:focus-visible{outline:3px solid var(--gold-2); outline-offset:3px}
-.whatsapp-contact__icon{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.15); font-size:1.1rem; line-height:1}
-body{padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px))}
-@media print{.whatsapp-contact{display:none}}
+.topbar__contact:hover{background:#064f48; color:#fff; text-decoration:none}
+.topbar__contact:focus-visible{outline:3px solid var(--gold-2); outline-offset:3px}
+.topbar__contact-icon{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.15); font-size:1.05rem; line-height:1}
+@media (max-width:759px){
+  .topbar__in{flex-wrap:wrap}
+  .topbar__contact{order:3; margin-inline:auto; flex:0 0 auto}
+}
+@media print{.topbar__contact{display:none}}
