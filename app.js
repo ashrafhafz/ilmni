@@ -2,7 +2,7 @@
 (function () {
   var DATA = window.ILMNI || { curriculum: [], lessons: {}, quizzes: {} };
   var STORE = 'ilmni-progress-v1';
-  var READY = [1, 2];
+  var READY = [1, 2, 3];
 
   function lsGet() {
     try { return JSON.parse(localStorage.getItem(STORE) || '[]') || []; } catch (e) { return []; }
