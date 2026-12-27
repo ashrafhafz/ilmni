@@ -291,7 +291,7 @@
       var active = (t === '/' && (h === '/' || h === '')) ||
         (t === '/curriculum' && h === '/curriculum') ||
         (t === '/about' && h === '/about') ||
-        (m && t === '/lesson/1');
+        (m && t === '/lesson/' + m[1]);
       if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
 
