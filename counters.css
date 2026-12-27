@@ -1,11 +1,10 @@
 /* علمني — شريط العدّادات (الزوار ومشاهدات الفيديو) */
 .ribbon{background:var(--navy-2,#123a63); border-bottom:1px solid rgba(201,154,46,.35)}
 .ribbon[hidden]{display:none}
-.ribbon__in{max-width:960px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; color:#dbe6f2; font-size:.85rem; font-weight:700; line-height:1.7}
-.ribbon__item{display:inline-flex; align-items:baseline; gap:7px}
+.ribbon__in{max-width:960px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; color:#dbe6f2; font-size:.85rem; font-weight:700; line-height:1.6}
+.ribbon__item{display:inline-flex; align-items:baseline; gap:8px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.17); border-radius:999px; padding:3px 13px}
 .ribbon__item[hidden]{display:none}
-.ribbon__num{color:#f2d79b; font-weight:900; font-size:1.12rem; font-variant-numeric:tabular-nums}
-.ribbon__lbl{color:#c9d7e7; font-size:.83rem; white-space:nowrap}
-.ribbon__sep{color:rgba(242,215,155,.5); font-size:.9rem}
-.ribbon__sep[hidden]{display:none}
+.ribbon__num{color:#f2d79b; font-weight:900; font-size:1.1rem; font-variant-numeric:tabular-nums}
+.ribbon__lbl{color:#e3ecf6; font-size:.82rem; white-space:nowrap}
+.ribbon__sep{display:none}
 @media print{.ribbon{display:none}}
