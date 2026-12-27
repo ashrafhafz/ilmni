@@ -206,8 +206,9 @@
       var v = box.querySelector('video');
       v.src = src;
       box.hidden = false;
-      fetch(poster, { method: 'HEAD', cache: 'no-store' }).then(function (pr) {
-        if (pr.ok) v.poster = poster;
+      var pv = poster + (poster.indexOf('?') < 0 ? '?pv=2' : '');
+      fetch(pv, { method: 'HEAD', cache: 'no-store' }).then(function (pr) {
+        if (pr.ok) v.poster = pv;
       }).catch(function () {});
     }).catch(function () {});
   }
