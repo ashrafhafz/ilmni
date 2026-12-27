@@ -73,10 +73,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; direc
 /* ===== cards & grids ===== */
 .card{background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:20px; box-shadow:var(--shadow)}
 .grid{display:grid; gap:14px}
-.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 0}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:10px; margin:22px 0 0}
 .stat{background:var(--white); border-radius:var(--r-sm); padding:12px 10px; text-align:center; border-top:4px solid var(--teal)}
 .stat:nth-child(2){border-top-color:var(--gold-2)}
 .stat:nth-child(3){border-top-color:var(--purple)}
+.stat:nth-child(4){border-top-color:var(--red,#b3261e)}
 .stat__num{display:block; font-size:1.5rem; font-weight:900; color:var(--navy); line-height:1.2}
 .stat__lbl{display:block; font-size:.82rem; color:var(--muted); font-weight:700}
 

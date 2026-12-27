@@ -2,7 +2,7 @@
 (function () {
   var DATA = window.ILMNI || { curriculum: [], lessons: {}, quizzes: {} };
   var STORE = 'ilmni-progress-v1';
-  var READY = [1, 2, 3, 4];
+  var READY = [1, 2, 3, 4, 5];
 
   function lsGet() {
     try { return JSON.parse(localStorage.getItem(STORE) || '[]') || []; } catch (e) { return []; }
@@ -80,7 +80,8 @@
   /* ---------- pages ---------- */
   function homePage() {
     var stats = '<div class="stats">' +
-      '<div class="stat"><span class="stat__num">٣٠</span><span class="stat__lbl">درسًا</span></div>' +
+      '<div class="stat"><span class="stat__num">' + ar(DATA.curriculum.length) + '</span><span class="stat__lbl">دروس نظرية</span></div>' +
+      '<div class="stat"><span class="stat__num">' + ar(DATA.curriculum.reduce(function (a, c) { return a + (c.py ? c.py.length : 0); }, 0)) + '</span><span class="stat__lbl">درس بايثون</span></div>' +
       '<div class="stat"><span class="stat__num">' + ar(READY.length) + '</span><span class="stat__lbl">جاهز الآن</span></div>' +
       '<div class="stat"><span class="stat__num">٠</span><span class="stat__lbl">جنيه</span></div></div>';
 
