@@ -244,3 +244,12 @@ p code,li code{background:#eef2f8; border:1px solid #dbe2ec; border-radius:6px; 
 .exercise__task code,.why code,.callout p code,.q__text code,.keypoints li code,.unit__intro code{
   background:#eef2f8; border:1px solid #dbe2ec; border-radius:6px; padding:1px 6px;
   font-size:.9em; color:#12365c; white-space:nowrap}
+
+/* ===== lesson video slot ===== */
+.video{margin:26px 0 0; background:linear-gradient(160deg,#0b2545,#12365c); border-radius:16px; padding:14px 14px 16px; box-shadow:0 10px 24px rgba(11,37,69,.18)}
+.video[hidden]{display:none}
+.video__title{color:#fff; font-size:1.05rem; font-weight:800; margin:0 0 10px; display:flex; align-items:center; gap:8px}
+.video__title::before{content:"▶"; color:#f0c04a; font-size:.85em}
+.video__frame{position:relative; border-radius:12px; overflow:hidden; background:#000}
+.video__frame video{display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000}
+.video .note{color:#cdd8e6; margin:10px 2px 0; font-size:.86rem}

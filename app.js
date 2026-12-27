@@ -2,7 +2,7 @@
 (function () {
   var DATA = window.ILMNI || { curriculum: [], lessons: {}, quizzes: {} };
   var STORE = 'ilmni-progress-v1';
-  var READY = [1, 2, 3];
+  var READY = [1, 2, 3, 4];
 
   function lsGet() {
     try { return JSON.parse(localStorage.getItem(STORE) || '[]') || []; } catch (e) { return []; }
@@ -157,7 +157,7 @@
       (done ? '<span class="chip">مكتمل</span>' : '') + '</div></div>' +
       '<div class="outcomes"><h3>هتتعلم إيه</h3><ul>' +
       L.outcomes.map(function (o) { return '<li>' + rich(o) + '</li>'; }).join('') + '</ul></div>' +
-      units + quizHTML(DATA.quizzes[n], n) +
+      videoHTML(n, L) + units + quizHTML(DATA.quizzes[n], n) +
       '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/curriculum">رجوع للمنهج</a></p></div>';
   }
 
@@ -170,6 +170,35 @@
       '<div class="callout callout--tip"><p class="callout__title">محتوى المنهج</p>' +
       '<p>الدروس النظرية مبنية على كتاب الوزارة للصف الثاني الثانوي ٢٠٢٦/٢٠٢٧، ومسار بايثون العملي إضافة على موضوعات الكتاب نفسه.</p></div>' +
       '</div></div></div>';
+  }
+
+  /* ---------- video slot (data-driven, no rebuild needed) ---------- */
+  function videoHTML(n, L) {
+    var v = (L && L.video) || {};
+    var src = v.src || ('video/lesson-' + n + '.mp4');
+    var poster = v.poster || ('video/lesson-' + n + '.jpg');
+    return '<section class="video" id="videoSlot" data-src="' + esc(src) +
+      '" data-poster="' + esc(poster) + '" hidden>' +
+      '<h2 class="video__title">' + rich(v.title || 'شرح الدرس بالفيديو') + '</h2>' +
+      '<div class="video__frame"><video controls playsinline preload="none"></video></div>' +
+      (v.note ? '<p class="note">' + rich(v.note) + '</p>' : '') +
+      '</section>';
+  }
+
+  function wireVideo(root) {
+    var box = root.querySelector('#videoSlot');
+    if (!box || !window.fetch) return;
+    var src = box.getAttribute('data-src');
+    var poster = box.getAttribute('data-poster');
+    fetch(src, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      if (!r.ok) return;
+      var v = box.querySelector('video');
+      v.src = src;
+      box.hidden = false;
+      fetch(poster, { method: 'HEAD', cache: 'no-store' }).then(function (pr) {
+        if (pr.ok) v.poster = poster;
+      }).catch(function () {});
+    }).catch(function () {});
   }
 
   /* ---------- quiz logic ---------- */
@@ -250,6 +279,7 @@
     });
 
     wireQuiz(root, m ? +m[1] : 0);
+    wireVideo(root);
     window.scrollTo(0, 0);
   }
 
