@@ -143,7 +143,8 @@
       var body = '<p class="unit__intro">' + rich(u.intro) + '</p>' +
         u.sections.map(sectionHTML).join('') +
         '<div class="keypoints"><h3>أهم النقاط</h3><ul>' + u.keyPoints.map(function (k) { return '<li>' + rich(k) + '</li>'; }).join('') + '</ul></div>' +
-        exerciseHTML(u.exercise, n + '-' + ui);
+        exerciseHTML(u.exercise, n + '-' + ui) +
+        unitVideoHTML(n, u);
       return '<section class="unit' + (isPy ? ' unit--python' : '') + '"><div class="unit__head">' +
         '<h2>' + rich(u.title) + '</h2>' +
         '<span class="badge ' + (isPy ? 'badge--python' : 'badge--theory') + '">' + (isPy ? 'بايثون عملي' : 'نظري') + ' · ' + ar(u.minutes) + ' دقيقة</span>' +
@@ -173,21 +174,30 @@
       '</div></div></div>';
   }
 
-  /* ---------- video slot (data-driven, no rebuild needed) ---------- */
+  /* ---------- video slots (lesson + per unit, no rebuild needed) ---------- */
+  function videoBlock(id, src, poster, title) {
+    return '<section class="video" id="' + id + '" data-src="' + esc(src) +
+      '" data-poster="' + esc(poster) + '" hidden>' +
+      '<h2 class="video__title">' + rich(title) + '</h2>' +
+      '<div class="video__frame"><video controls playsinline preload="none"></video></div>' +
+      '</section>';
+  }
+
   function videoHTML(n, L) {
     var v = (L && L.video) || {};
     var src = v.src || ('video/lesson-' + n + '.mp4');
     var poster = v.poster || ('video/lesson-' + n + '.jpg');
-    return '<section class="video" id="videoSlot" data-src="' + esc(src) +
-      '" data-poster="' + esc(poster) + '" hidden>' +
-      '<h2 class="video__title">' + rich(v.title || 'شرح الدرس بالفيديو') + '</h2>' +
-      '<div class="video__frame"><video controls playsinline preload="none"></video></div>' +
-      (v.note ? '<p class="note">' + rich(v.note) + '</p>' : '') +
-      '</section>';
+    return videoBlock('videoSlot', src, poster, v.title || 'شرح الدرس بالفيديو');
   }
 
-  function wireVideo(root) {
-    var box = root.querySelector('#videoSlot');
+  function unitVideoHTML(n, u) {
+    var v = u.video || {};
+    var src = v.src || ('video/lesson-' + n + '-' + u.key + '.mp4');
+    var poster = v.poster || ('video/lesson-' + n + '-' + u.key + '.jpg');
+    return videoBlock('video-' + u.key, src, poster, v.title || 'شرح الوحدة بالفيديو');
+  }
+
+  function probeVideo(box) {
     if (!box || !window.fetch) return;
     var src = box.getAttribute('data-src');
     var poster = box.getAttribute('data-poster');
@@ -200,6 +210,11 @@
         if (pr.ok) v.poster = poster;
       }).catch(function () {});
     }).catch(function () {});
+  }
+
+  function wireVideo(root) {
+    var boxes = root.querySelectorAll('.video[data-src]');
+    for (var i = 0; i < boxes.length; i++) probeVideo(boxes[i]);
   }
 
   /* ---------- quiz logic ---------- */
