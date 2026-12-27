@@ -1,0 +1,11 @@
+/* علمني — شريط العدّادات (الزوار ومشاهدات الفيديو) */
+.ribbon{background:var(--navy-2,#123a63); border-bottom:1px solid rgba(201,154,46,.35)}
+.ribbon[hidden]{display:none}
+.ribbon__in{max-width:960px; margin:0 auto; padding:7px 16px; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; color:#dbe6f2; font-size:.85rem; font-weight:700; line-height:1.7}
+.ribbon__item{display:inline-flex; align-items:baseline; gap:6px}
+.ribbon__item[hidden]{display:none}
+.ribbon__num{color:#f2d79b; font-weight:900; font-size:1.02rem; font-variant-numeric:tabular-nums}
+.ribbon__lbl{white-space:nowrap}
+.ribbon__sep{color:rgba(242,215,155,.45)}
+.ribbon__sep[hidden]{display:none}
+@media print{.ribbon{display:none}}

@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="counters.css?v=1">
 </head>
 <body>
 <header class="topbar">
@@ -23,12 +24,20 @@
     </nav>
   </div>
 </header>
+<div class="ribbon" id="ilmni-counters" hidden>
+  <div class="ribbon__in">
+    <span class="ribbon__item" data-item="visit" hidden><b class="ribbon__num" data-counter="visit">…</b><span class="ribbon__lbl">زائر</span></span>
+    <span class="ribbon__sep" data-sep hidden aria-hidden="true">•</span>
+    <span class="ribbon__item" data-item="video" hidden><b class="ribbon__num" data-counter="video">…</b><span class="ribbon__lbl">مشاهدة فيديو</span></span>
+  </div>
+</div>
 <main id="app"></main>
 <footer class="footer"><div class="footer__in">
   <span>علمني · منصة البرمجة والذكاء الاصطناعي · الصف الثاني الثانوي</span>
   <span>إعداد أ. أشرف جابر محمد حافظ · مجاني للجميع</span>
 </div></footer>
-<script src="data.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="data.js?v=20"></script>
+<script src="app.js?v=20"></script>
+<script src="counters.js?v=1"></script>
 </body>
 </html>
