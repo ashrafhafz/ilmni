@@ -175,6 +175,14 @@
   }
 
   /* ---------- video slots (lesson + per unit, no rebuild needed) ---------- */
+  /* Media cache-buster: bump MEDIA_V whenever films or posters are replaced in
+     place, so a returning visitor never plays a cached copy of an old film. */
+  var MEDIA_V = '3';
+  function mediaURL(url, key) {
+    if (!url) return url;
+    return url + (url.indexOf('?') < 0 ? '?' + key + '=' + MEDIA_V : '');
+  }
+
   function videoBlock(id, src, poster, title) {
     return '<section class="video" id="' + id + '" data-src="' + esc(src) +
       '" data-poster="' + esc(poster) + '" hidden>' +
@@ -185,15 +193,15 @@
 
   function videoHTML(n, L) {
     var v = (L && L.video) || {};
-    var src = v.src || ('video/lesson-' + n + '.mp4');
-    var poster = v.poster || ('video/lesson-' + n + '.jpg');
+    var src = mediaURL(v.src || ('video/lesson-' + n + '.mp4'), 'v');
+    var poster = mediaURL(v.poster || ('video/lesson-' + n + '.jpg'), 'pv');
     return videoBlock('videoSlot', src, poster, v.title || 'شرح الدرس بالفيديو');
   }
 
   function unitVideoHTML(n, u) {
     var v = u.video || {};
-    var src = v.src || ('video/lesson-' + n + '-' + u.key + '.mp4');
-    var poster = v.poster || ('video/lesson-' + n + '-' + u.key + '.jpg');
+    var src = mediaURL(v.src || ('video/lesson-' + n + '-' + u.key + '.mp4'), 'v');
+    var poster = mediaURL(v.poster || ('video/lesson-' + n + '-' + u.key + '.jpg'), 'pv');
     return videoBlock('video-' + u.key, src, poster, v.title || 'شرح الوحدة بالفيديو');
   }
 
@@ -206,7 +214,7 @@
       var v = box.querySelector('video');
       v.src = src;
       box.hidden = false;
-      var pv = poster + (poster.indexOf('?') < 0 ? '?pv=2' : '');
+      var pv = poster;
       fetch(pv, { method: 'HEAD', cache: 'no-store' }).then(function (pr) {
         if (pr.ok) v.poster = pv;
       }).catch(function () {});
