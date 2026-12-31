@@ -1,0 +1,112 @@
+/* ===== علمني شكرا — طبقة التطبيق (رئيسية + مواد + ذكاء اصطناعي + شريط سفلي) ===== */
+
+/* ألوان المواد */
+.s1{background:linear-gradient(150deg,#0c7a74,#12a89e)}
+.s2{background:linear-gradient(150deg,#1558b0,#3b82d6)}
+.s3{background:linear-gradient(150deg,#a97612,#d8ab45)}
+.s4{background:linear-gradient(150deg,#8a5a2b,#b98247)}
+.s5{background:linear-gradient(150deg,#146c43,#2aa06a)}
+.s6{background:linear-gradient(150deg,#57379f,#7a55c9)}
+.s7{background:linear-gradient(150deg,#0b2545,#1b4b7d)}
+.s8{background:linear-gradient(150deg,#a3243a,#cc4a5e)}
+.s9{background:linear-gradient(150deg,#0d5c6b,#1a8ba0)}
+.s10{background:linear-gradient(150deg,#6b5b1f,#a08a3a)}
+
+/* الرئيسية: التلات مداخل */
+.quick{display:grid; gap:12px; margin:18px 0 4px}
+@media (min-width:760px){ .quick{grid-template-columns:repeat(3,1fr)} }
+.quick__tile{display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line);
+  border-radius:16px; padding:14px 16px; box-shadow:var(--shadow); color:inherit; text-decoration:none}
+.quick__tile:hover{text-decoration:none; box-shadow:0 14px 34px rgba(11,37,69,.14)}
+.quick__ic{width:48px; height:48px; border-radius:14px; display:grid; place-items:center; flex:0 0 48px}
+.quick__ic svg{width:26px; height:26px; fill:none; stroke:#fff; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.quick__t{flex:1; min-width:0}
+.quick__t b{display:block; font-size:1.02rem; font-weight:900; color:var(--navy); line-height:1.5}
+.quick__t span{display:block; font-size:.78rem; color:var(--muted); font-weight:700; line-height:1.55}
+
+/* شاشة المواد */
+.subj-grid{display:grid; gap:12px; margin-top:16px}
+@media (min-width:620px){ .subj-grid{grid-template-columns:1fr 1fr} }
+.subj{display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line);
+  border-radius:16px; padding:13px 15px; box-shadow:var(--shadow); color:inherit; text-decoration:none}
+.subj:hover{text-decoration:none; box-shadow:0 14px 34px rgba(11,37,69,.14)}
+.subj--main{border:2px solid var(--gold-2); background:linear-gradient(160deg,#fff,#fdf8ec)}
+.subj__ic{width:46px; height:46px; border-radius:13px; display:grid; place-items:center; flex:0 0 46px}
+.subj__ic svg{width:25px; height:25px; fill:none; stroke:#fff; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.subj__tx{flex:1; min-width:0}
+.subj__tx b{display:block; font-size:1.02rem; font-weight:900; color:var(--navy); line-height:1.5}
+.subj__tx span{display:block; font-size:.76rem; color:var(--muted); font-weight:700; line-height:1.55}
+
+/* رأس المادة */
+.subject-head{display:flex; align-items:center; gap:16px; border-radius:18px; padding:20px 18px; color:#fff;
+  box-shadow:0 14px 30px rgba(11,37,69,.2)}
+.subject-head__ic{width:58px; height:58px; border-radius:16px; background:rgba(255,255,255,.16);
+  display:grid; place-items:center; flex:0 0 58px}
+.subject-head__ic svg{width:30px; height:30px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.subject-head h1{color:#fff; font-size:1.5rem; margin:0 0 4px}
+.subject-head p{margin:0; color:#e3ecf6; font-size:.86rem; font-weight:700}
+
+/* قسم الذكاء الاصطناعي */
+.ai-list{display:grid; gap:12px; margin-top:16px}
+.ai-card{display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line);
+  border-radius:16px; padding:13px 15px; box-shadow:var(--shadow); color:inherit; text-decoration:none}
+.ai-card:hover{text-decoration:none}
+.ai-card--off{opacity:.94}
+.ai-card__lg{width:46px; height:46px; border-radius:13px; display:grid; place-items:center; flex:0 0 46px;
+  color:#fff; font-weight:900; font-size:1.05rem}
+.ai-card__lg.g{background:linear-gradient(150deg,#1a73e8,#4285f4)}
+.ai-card__lg.c{background:linear-gradient(150deg,#b8613a,#d97757)}
+.ai-card__lg.t{background:linear-gradient(150deg,#0b6b52,#10a37f)}
+.ai-card__tx{flex:1; min-width:0}
+.ai-card__tx b{display:block; font-size:1.02rem; font-weight:900; color:var(--navy); line-height:1.5}
+.ai-card__tx span{display:block; font-size:.76rem; color:var(--muted); font-weight:700; line-height:1.55}
+
+/* الشريط السفلي (الموبايل) */
+.tabbar{position:fixed; inset-inline:0; bottom:0; z-index:40; display:none; grid-template-columns:repeat(4,1fr);
+  background:#fff; border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(11,37,69,.08);
+  padding:6px 0 calc(6px + env(safe-area-inset-bottom, 0px))}
+.tabbar a{position:relative; display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-size:.66rem; font-weight:800; color:#7a869b; padding:5px 0 2px; text-decoration:none}
+.tabbar a:hover{text-decoration:none}
+.tabbar svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.tabbar a[aria-current="page"]{color:var(--navy)}
+.tabbar a[aria-current="page"] svg{stroke:var(--gold-d, #a97612)}
+.tabbar a[aria-current="page"]::before{content:""; position:absolute; top:-6px; width:24px; height:3px;
+  border-radius:0 0 4px 4px; background:var(--gold-2)}
+@media (max-width:899px){
+  .nav{display:none}
+  .tabbar{display:grid}
+  body{padding-bottom:74px}
+}
+
+/* شريط التثبيت */
+.installbar{position:fixed; inset-inline:10px; bottom:calc(76px + env(safe-area-inset-bottom, 0px)); z-index:45;
+  display:none; flex-direction:column; align-items:stretch; gap:9px; background:#0b2545; color:#fff;
+  border-radius:16px; padding:12px 14px; box-shadow:0 16px 34px rgba(11,37,69,.4)}
+.installbar[data-show="1"]{display:flex}
+.installbar__ic{width:40px; height:40px; border-radius:11px; flex:0 0 40px; display:block}
+.installbar{flex-wrap:nowrap}
+.installbar__t{flex:1 1 auto; min-width:0}
+.installbar__t b{display:block; font-size:.86rem; font-weight:900; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.installbar__t span{display:block; font-size:.68rem; color:#c9d8ea; font-weight:700; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.installbar__go,.installbar__x,.installbar__ic{flex:0 0 auto}
+.installbar__go{background:var(--gold-2); color:#241a00; border:0; border-radius:999px; padding:9px 16px;
+  font-family:inherit; font-size:.82rem; font-weight:900; cursor:pointer; white-space:nowrap}
+.installbar__x{background:transparent; border:0; color:#9fb2c8; font-size:1.2rem; line-height:1; cursor:pointer; padding:4px}
+@media (min-width:900px){ .installbar{inset-inline:auto; right:20px; left:auto; bottom:20px; max-width:360px} }
+
+/* على الموبايل: الهوامش الجانبية للصفحات، وكارت الهوية أصغر عشان الأزرار تبان بسرعة */
+.wrap.page{padding-inline:16px}
+@media (max-width:759px){
+  .hero__identity{max-width:260px; margin:6px auto 0}
+  .hero{padding-bottom:24px}
+}
+
+.installbar__acts{display:flex; align-items:center; gap:8px}
+.installbar__acts .installbar__go{flex:1; text-align:center}
+.installbar__acts .installbar__x{flex:0 0 auto}
+
+/* phone: keep the 4 home stats in a tidy 2x2 instead of 3+1 */
+@media (max-width:520px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}

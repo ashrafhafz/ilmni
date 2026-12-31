@@ -102,7 +102,7 @@
       '<source media="(min-width:760px)" srcset="identity.jpg">' +
       '<img src="identity-square.jpg" alt="علمني شكرا — منصة البرمجة والذكاء الاصطناعي، أشرف جابر حافظ، خبير الذكاء الاصطناعي" width="1080" height="1080"></picture></div>' +
       '</div>' + stats + '</div></section>' +
-      '<div class="wrap page"><div class="sec-title"><h2>إيه اللي هتلاقيه</h2></div>' + features +
+      '<div class="wrap page">' + quickTiles() + '<div class="sec-title"><h2>إيه اللي هتلاقيه</h2></div>' + features +
       '<div class="sec-title"><h2>أول الدروس</h2></div><div class="grid">' + preview + '</div>' +
       '<p style="margin-top:16px"><a class="btn btn--small btn--primary" href="#/curriculum">كل الدروس</a></p></div>';
   }
@@ -172,6 +172,88 @@
       '<div class="callout callout--tip"><p class="callout__title">محتوى المنهج</p>' +
       '<p>الدروس النظرية مبنية على كتاب الوزارة للصف الثاني الثانوي ٢٠٢٦/٢٠٢٧، ومسار بايثون العملي إضافة على موضوعات الكتاب نفسه.</p></div>' +
       '</div></div></div>';
+  }
+
+  /* ---------- أقسام التطبيق: المواد الدراسية وبرامج الذكاء الاصطناعي ---------- */
+  var APP = window.ILMNI_APP || { subjects: [], ai: [], svg: function () { return ''; } };
+  var WHATSAPP = 'https://wa.me/201287056612';
+
+  function quickTiles() {
+    return '<div class="quick">' +
+      '<a class="quick__tile" href="#/subjects"><span class="quick__ic s1">' + APP.svg('book') + '</span>' +
+      '<span class="quick__t"><b>المناهج الدراسية</b><span>' + ar(APP.subjects.length) + ' مواد · مادتك أول واحدة</span></span></a>' +
+      '<a class="quick__tile" href="#/ai"><span class="quick__ic s6">' + APP.svg('spark') + '</span>' +
+      '<span class="quick__t"><b>برامج الذكاء الاصطناعي</b><span>جيمني وكلود وشات جي بي تي</span></span></a>' +
+      '<a class="quick__tile" href="#/lesson/1"><span class="quick__ic s3">' + APP.svg('code') + '</span>' +
+      '<span class="quick__t"><b>الدروس والفيديوهات</b><span>' + ar(READY.length) + ' دروس جاهزة دلوقتي</span></span></a>' +
+      '</div>';
+  }
+
+  function subjectsPage() {
+    var cards = APP.subjects.map(function (s) {
+      var href = s.ready ? (s.href || ('#/subject/' + s.slug)) : ('#/subject/' + s.slug);
+      return '<a class="subj' + (s.ready ? ' subj--main' : '') + '" href="' + href + '">' +
+        '<span class="subj__ic ' + s.cls + '">' + APP.svg(s.icon) + '</span>' +
+        '<span class="subj__tx"><b>' + esc(s.name) + '</b><span>' + esc(s.note) + '</span></span>' +
+        (s.ready ? '<span class="badge badge--ready">جاهز</span>' : '<span class="badge badge--soon">قريبًا</span>') +
+        '</a>';
+    }).join('');
+    return '<div class="wrap page"><div class="sec-title"><h2>المناهج الدراسية</h2></div>' +
+      '<p class="note">اختار المادة. مادة «البرمجة والذكاء الاصطناعي» جاهزة بالكامل، وباقي المواد بتتجهز واحدة ورا التانية.</p>' +
+      '<div class="subj-grid">' + cards + '</div>' +
+      '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/">رجوع للرئيسية</a></p></div>';
+  }
+
+  function subjectPage(slug) {
+    var sub = null;
+    APP.subjects.forEach(function (x) { if (x.slug === slug) sub = x; });
+    if (!sub) return '<div class="wrap page"><div class="card"><h2>المادة مش موجودة</h2>' +
+      '<p><a href="#/subjects">رجوع لكل المواد</a></p></div></div>';
+    if (sub.ready) return curriculumPage();
+    var wa = WHATSAPP + '?text=' + encodeURIComponent('السلام عليكم أستاذ أشرف، محتاج شرح في مادة ' + sub.name);
+    return '<div class="wrap page"><div class="subject-head ' + sub.cls + '">' +
+      '<span class="subject-head__ic">' + APP.svg(sub.icon) + '</span>' +
+      '<div><h1>' + esc(sub.name) + '</h1><p>' + esc(sub.note) + '</p></div></div>' +
+      '<div class="card" style="margin-top:16px"><h3>شرح «' + esc(sub.name) + '» لسه بيتجهز</h3>' +
+      '<p>دلوقتي الجاهز على المنصة هو مادة البرمجة والذكاء الاصطناعي: عشرة دروس نظرية، وعشرين درس بايثون، واختبارات.</p>' +
+      '<p class="note">لو محتاج شرح حاجة معينة في المادة دي، ابعتها على واتساب وأنا أبدأ بيها.</p>' +
+      '<p style="margin-top:14px"><a class="btn btn--small btn--red" target="_blank" rel="noopener" href="' + wa + '">كلّمني على واتساب</a></p></div>' +
+      '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/subjects">رجوع للمواد</a></p></div>';
+  }
+
+  function aiStatusBadge(t) {
+    if (t.status === 'ready') return '<span class="badge badge--ready">جاهز</span>';
+    if (t.status === 'progress') return '<span class="badge badge--soon">قيد التنفيذ</span>';
+    return '<span class="badge badge--soon">قريبًا</span>';
+  }
+
+  function aiPage() {
+    var cards = APP.ai.map(function (t) {
+      var body = '<span class="ai-card__lg ' + t.cls + '">' + esc((t.latin || t.name).charAt(0)) + '</span>' +
+        '<span class="ai-card__tx"><b>' + esc(t.name) + (t.latin ? ' — ' + esc(t.latin) : '') + '</b><span>' + esc(t.desc) + '</span></span>' +
+        aiStatusBadge(t);
+      return t.video ? '<a class="ai-card" href="#/ai/' + t.slug + '">' + body + '</a>'
+        : '<div class="ai-card ai-card--off">' + body + '</div>';
+    }).join('');
+    return '<div class="wrap page"><div class="sec-title"><h2>برامج الذكاء الاصطناعي</h2></div>' +
+      '<p class="note">شرح عملي لكل أداة على شاشة الموبايل: إزاي تكتب الطلب، وإزاي تطلع نتيجة تستخدمها في المدرسة والشغل.</p>' +
+      '<div class="ai-list">' + cards + '</div>' +
+      '<div class="card" style="margin-top:18px"><h3>الفيديوهات بتتجهز</h3>' +
+      '<p>شرح جيمني هو أول فيديو، وبعده كلود وشات جي بي تي. أول ما الفيديو يخلص بيتحط هنا، وتتفرج عليه من غير ما تنزل حاجة.</p>' +
+      '<p class="note">محتاج أداة معينة؟ <a href="' + WHATSAPP + '" target="_blank" rel="noopener">كلّمني على واتساب</a> وأضيفها للقسم.</p></div>' +
+      '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/">رجوع للرئيسية</a></p></div>';
+  }
+
+  function aiToolPage(slug) {
+    var t = null;
+    APP.ai.forEach(function (x) { if (x.slug === slug) t = x; });
+    if (!t) return '<div class="wrap page"><div class="card"><h2>الأداة مش موجودة</h2><p><a href="#/ai">رجوع للقسم</a></p></div></div>';
+    var body = t.video
+      ? videoBlock('aiVideo', t.video, t.poster || '', t.name + ' — ' + (t.latin || ''))
+      : '<div class="card"><h3>الفيديو لسه بيتجهز</h3><p>شرح «' + esc(t.name) + '» بيتصور دلوقتي، وأول ما يخلص هيتحط هنا.</p></div>';
+    return '<div class="wrap page"><div class="sec-title"><h2>' + esc(t.name) + ' — ' + esc(t.latin || '') + '</h2></div>' +
+      '<p class="note">' + esc(t.desc) + '</p>' + body +
+      '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/ai">رجوع للقسم</a></p></div>';
   }
 
   /* ---------- video slots (lesson + per unit, no rebuild needed) ---------- */
@@ -288,19 +370,36 @@
   function route() {
     var h = (location.hash || '#/').replace(/^#/, '');
     var m = h.match(/^\/lesson\/(\d+)/);
+    var ms = h.match(/^\/subject\/([a-z0-9-]+)/);
+    var ma = h.match(/^\/ai\/([a-z0-9-]+)/);
     var root = document.getElementById('app');
     if (m) root.innerHTML = lessonPage(+m[1]);
     else if (h === '/curriculum') root.innerHTML = curriculumPage();
+    else if (h === '/subjects') root.innerHTML = subjectsPage();
+    else if (ms) root.innerHTML = subjectPage(ms[1]);
+    else if (h === '/ai') root.innerHTML = aiPage();
+    else if (ma) root.innerHTML = aiToolPage(ma[1]);
     else if (h === '/about') root.innerHTML = aboutPage();
     else root.innerHTML = homePage();
 
     document.querySelectorAll('.nav a').forEach(function (a) {
       var t = a.getAttribute('href').replace(/^#/, '');
       var active = (t === '/' && (h === '/' || h === '')) ||
-        (t === '/curriculum' && h === '/curriculum') ||
-        (t === '/about' && h === '/about') ||
-        (m && t === '/lesson/' + m[1]);
+        (t === '/curriculum' && (h === '/curriculum' || ms)) ||
+        (t === '/subjects' && (h === '/subjects' || ms)) ||
+        (t === '/ai' && (h === '/ai' || ma)) ||
+        (t === '/about' && h === '/about');
       if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+
+    var tab = (h === '/' || h === '') ? 'home'
+      : (h === '/subjects' || ms) ? 'subjects'
+      : (h === '/ai' || ma) ? 'ai'
+      : (h === '/about') ? 'about'
+      : (h === '/curriculum' || m) ? 'subjects' : 'home';
+    document.querySelectorAll('.tabbar a').forEach(function (a) {
+      if (a.getAttribute('data-tab') === tab) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
     });
 
     wireQuiz(root, m ? +m[1] : 0);

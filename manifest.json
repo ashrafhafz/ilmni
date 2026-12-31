@@ -1,0 +1,65 @@
+{
+  "id": "./",
+  "name": "علمني شكرا — منصة البرمجة والذكاء الاصطناعي",
+  "short_name": "علمني شكرا",
+  "description": "منصة مجانية لتعلم البرمجة والذكاء الاصطناعي ومواد الصف الثاني الثانوي: شرح بالفيديو، تدريبات، واختبارات بتصحح نفسها.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "background_color": "#f4f7fc",
+  "theme_color": "#0b2545",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المناهج الدراسية",
+      "url": "./#/subjects",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "برامج الذكاء الاصطناعي",
+      "url": "./#/ai",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
