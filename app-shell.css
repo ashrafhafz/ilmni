@@ -110,3 +110,7 @@
 @media (max-width:520px){
   .stats{grid-template-columns:repeat(2,1fr)}
 }
+
+/* لما شريط التثبيت يظهر: نازل مساحة تحته عشان ما يغطّيش أي محتوى */
+body.install-on{padding-bottom:calc(74px + var(--installbar-h, 100px) + 12px)}
+@media (min-width:900px){ body.install-on{padding-bottom:calc(var(--installbar-h, 100px) + 28px)} }

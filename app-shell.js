@@ -6,8 +6,15 @@
   var bar = document.getElementById('installbar');
 
   function dismissed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
-  function hide() { if (bar) bar.removeAttribute('data-show'); }
-  function show() { if (bar && !dismissed()) bar.setAttribute('data-show', '1'); }
+  function sync() {
+    if (!bar) return;
+    var on = bar.getAttribute('data-show') === '1';
+    if (document.body) document.body.classList.toggle('install-on', on);
+    if (on) root.style.setProperty('--installbar-h', bar.offsetHeight + 'px');
+  }
+  function hide() { if (bar) bar.removeAttribute('data-show'); sync(); }
+  function show() { if (bar && !dismissed()) { bar.setAttribute('data-show', '1'); sync(); } }
+  window.addEventListener('resize', sync);
 
   /* service worker */
   if ('serviceWorker' in navigator) {
