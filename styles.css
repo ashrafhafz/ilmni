@@ -60,8 +60,6 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; direc
 .hero__kicker{display:inline-flex; align-items:center; gap:8px; background:rgba(201,154,46,.18); border:1px solid rgba(201,154,46,.6); color:#f7e3b3; font-size:.85rem; font-weight:800; padding:5px 12px; border-radius:999px; margin-bottom:14px}
 .hero p{color:#dbe6f2; font-size:1.02rem}
 .hero__identity{border-radius:var(--r); overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,.35); border:3px solid rgba(201,154,46,.55)}
-.hero__credit{margin:0; padding:10px 12px 12px; background:rgba(4,18,36,.9); text-align:center; color:#fff; font-weight:900; font-size:1rem; line-height:1.35}
-.hero__credit span{display:block; color:var(--gold-2); font-weight:800; font-size:.85rem; margin-top:2px}
 .hero__actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
 .btn{display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:12px 22px; font-weight:800; font-size:1rem; border:2px solid transparent; cursor:pointer}
 .btn--primary{background:var(--gold-2); color:#241a00; box-shadow:0 8px 20px rgba(201,154,46,.35)}

@@ -100,8 +100,7 @@
       '<a class="btn btn--ghost" href="#/curriculum">شوف المنهج</a></div></div>' +
       '<div class="hero__identity"><picture>' +
       '<source media="(min-width:760px)" srcset="identity.jpg">' +
-      '<img src="identity-square.jpg" alt="علمني شكرا — منصة البرمجة والذكاء الاصطناعي، أشرف جابر حافظ، خبير الذكاء الاصطناعي" width="1080" height="1080"></picture>' +
-      '<p class="hero__credit"><b>أشرف جابر حافظ</b><span>خبير الذكاء الاصطناعي</span></p></div>' +
+      '<img src="identity-square.jpg" alt="علمني شكرا — منصة البرمجة والذكاء الاصطناعي، أشرف جابر حافظ، خبير الذكاء الاصطناعي" width="1080" height="1080"></picture></div>' +
       '</div>' + stats + '</div></section>' +
       '<div class="wrap page"><div class="sec-title"><h2>إيه اللي هتلاقيه</h2></div>' + features +
       '<div class="sec-title"><h2>أول الدروس</h2></div><div class="grid">' + preview + '</div>' +
