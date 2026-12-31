@@ -95,12 +95,13 @@
     return '<section class="hero"><div class="wrap"><div class="hero__grid">' +
       '<div><span class="hero__kicker">مجاني · بدون حساب · بالعربي</span>' +
       '<h1>تعلّم البرمجة والذكاء الاصطناعي<span class="hero__sub">الصف الثاني الثانوي</span></h1>' +
-      '<p>منصة «علمني»: شرح مبسّط لمنهج البرمجة والذكاء الاصطناعي، مع مسار بايثون عملي، وتدريبات واختبارات تصحّح نفسها. مفتوحة للجميع بدون تسجيل.</p>' +
+      '<p>منصة «علمني شكرا»: شرح مبسّط لمنهج البرمجة والذكاء الاصطناعي، مع مسار بايثون عملي، وتدريبات واختبارات تصحّح نفسها. مفتوحة للجميع بدون تسجيل.</p>' +
       '<div class="hero__actions"><a class="btn btn--primary" href="#/lesson/1">ابدأ الدرس الأول</a>' +
       '<a class="btn btn--ghost" href="#/curriculum">شوف المنهج</a></div></div>' +
       '<div class="hero__identity"><picture>' +
       '<source media="(min-width:760px)" srcset="identity.jpg">' +
-      '<img src="identity-square.jpg" alt="علمني — منصة البرمجة والذكاء الاصطناعي، أستاذ أشرف جابر محمد حافظ" width="1080" height="1080"></picture></div>' +
+      '<img src="identity-square.jpg" alt="علمني شكرا — منصة البرمجة والذكاء الاصطناعي، أشرف جابر حافظ، خبير الذكاء الاصطناعي" width="1080" height="1080"></picture>' +
+      '<p class="hero__credit"><b>أشرف جابر حافظ</b><span>خبير الذكاء الاصطناعي</span></p></div>' +
       '</div>' + stats + '</div></section>' +
       '<div class="wrap page"><div class="sec-title"><h2>إيه اللي هتلاقيه</h2></div>' + features +
       '<div class="sec-title"><h2>أول الدروس</h2></div><div class="grid">' + preview + '</div>' +
@@ -165,9 +166,9 @@
 
   function aboutPage() {
     return '<div class="wrap page"><div class="sec-title"><h2>عن المنصة</h2></div>' +
-      '<div class="card about__grid"><div class="about__img"><img src="identity-square.jpg" alt="أستاذ أشرف جابر محمد حافظ" width="1080" height="1080"></div>' +
-      '<div><p class="about__name">أستاذ أشرف جابر محمد حافظ</p>' +
-      '<p>«علمني» منصة تعليمية مجانية لشرح منهج البرمجة والذكاء الاصطناعي للصف الثاني الثانوي بالعربي، مع مسار بايثون عملي من الصفر: شرح مكتوب، كود، تدريبات، واختبارات بتصحح نفسها.</p>' +
+      '<div class="card about__grid"><div class="about__img"><img src="identity-square.jpg" alt="أشرف جابر حافظ — خبير الذكاء الاصطناعي" width="1080" height="1080"></div>' +
+      '<div><p class="about__name">أشرف جابر حافظ</p><p class="about__role">خبير الذكاء الاصطناعي</p>' +
+      '<p>«علمني شكرا» منصة تعليمية مجانية لشرح منهج البرمجة والذكاء الاصطناعي للصف الثاني الثانوي بالعربي، مع مسار بايثون عملي من الصفر: شرح مكتوب، كود، تدريبات، واختبارات بتصحح نفسها.</p>' +
       '<p class="note">المنصة مجانية بالكامل، وبدون حساب: تفتح الدرس وتتعلم. تقدمك بيتحفظ على جهازك أنت، ومفيش بيانات بتتجمع عنك.</p>' +
       '<div class="callout callout--tip"><p class="callout__title">محتوى المنهج</p>' +
       '<p>الدروس النظرية مبنية على كتاب الوزارة للصف الثاني الثانوي ٢٠٢٦/٢٠٢٧، ومسار بايثون العملي إضافة على موضوعات الكتاب نفسه.</p></div>' +
