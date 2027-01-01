@@ -14,6 +14,15 @@
   }
   function hide() { if (bar) bar.removeAttribute('data-show'); sync(); }
   function show() { if (bar && !dismissed()) { bar.setAttribute('data-show', '1'); sync(); } }
+  /* وقت تشغيل فيديو: الشريط يستخبى، ويرجع لما الصفحة تتغير أو الفيديو يخلص */
+  function away(on) { if (bar) bar.classList.toggle('installbar--away', !!on); }
+  document.addEventListener('play', function (e) {
+    if (e.target && e.target.tagName === 'VIDEO') away(true);
+  }, true);
+  document.addEventListener('ended', function (e) {
+    if (e.target && e.target.tagName === 'VIDEO') away(false);
+  }, true);
+  window.addEventListener('hashchange', function () { away(false); });
   window.addEventListener('resize', sync);
 
   /* service worker */
