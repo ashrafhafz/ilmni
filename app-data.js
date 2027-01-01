@@ -33,7 +33,10 @@
   ];
 
   var ai = [
-    { slug: 'gemini', name: 'جيمني', latin: 'Gemini', desc: 'من أول سؤال لملف كامل، على شاشة الموبايل.', status: 'progress', cls: 'g', video: null, poster: null },
+    { slug: 'gemini', name: 'جيمني', latin: 'Gemini', desc: 'من أول سؤال لملف كامل، على شاشة الموبايل.', status: 'ready', cls: 'g',
+      video: 'video/gemini-film.mp4', poster: 'video/gemini-film.jpg',
+      portrait: true,
+      caption: 'خمس دقايق على شاشة الموبايل: إزاي تحوّل طلب عام لرد مفيد، وتطلع مستند جاهز تسلّمه — من أول سؤال لحد الملف.' },
     { slug: 'claude', name: 'كلود', latin: 'Claude', desc: 'من الكلام للكود، والملفات الطويلة.', status: 'soon', cls: 'c', video: null, poster: null },
     { slug: 'chatgpt', name: 'شات جي بي تي', latin: 'ChatGPT', desc: 'المساعد اليومي: تلخيص، صور، وتدريب.', status: 'soon', cls: 't', video: null, poster: null }
   ];

@@ -114,3 +114,7 @@
 /* لما شريط التثبيت يظهر: نازل مساحة تحته عشان ما يغطّيش أي محتوى */
 body.install-on{padding-bottom:calc(74px + var(--installbar-h, 100px) + 12px)}
 @media (min-width:900px){ body.install-on{padding-bottom:calc(var(--installbar-h, 100px) + 28px)} }
+
+/* فيلم عمودي (تصوير شاشة موبايل): مشغل طويل بدل الإطار العريض */
+.video--portrait .video__frame{background:#000}
+.video--portrait .video__frame video{aspect-ratio:9/16; max-width:min(100%, 420px); max-height:70vh; margin:0 auto; object-fit:contain; background:#000}

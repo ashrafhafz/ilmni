@@ -238,8 +238,8 @@
     return '<div class="wrap page"><div class="sec-title"><h2>برامج الذكاء الاصطناعي</h2></div>' +
       '<p class="note">شرح عملي لكل أداة على شاشة الموبايل: إزاي تكتب الطلب، وإزاي تطلع نتيجة تستخدمها في المدرسة والشغل.</p>' +
       '<div class="ai-list">' + cards + '</div>' +
-      '<div class="card" style="margin-top:18px"><h3>الفيديوهات بتتجهز</h3>' +
-      '<p>شرح جيمني هو أول فيديو، وبعده كلود وشات جي بي تي. أول ما الفيديو يخلص بيتحط هنا، وتتفرج عليه من غير ما تنزل حاجة.</p>' +
+      '<div class="card" style="margin-top:18px"><h3>فيديو جيمني نزل</h3>' +
+      '<p>شرح جيمني بقى متاح وتقدر تتفرج عليه من غير ما تنزل حاجة. كلود وشات جي بي تي بعدهم، وأول ما يخلصوا هيتحطوا هنا.</p>' +
       '<p class="note">محتاج أداة معينة؟ <a href="' + WHATSAPP + '" target="_blank" rel="noopener">كلّمني على واتساب</a> وأضيفها للقسم.</p></div>' +
       '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/">رجوع للرئيسية</a></p></div>';
   }
@@ -249,7 +249,7 @@
     APP.ai.forEach(function (x) { if (x.slug === slug) t = x; });
     if (!t) return '<div class="wrap page"><div class="card"><h2>الأداة مش موجودة</h2><p><a href="#/ai">رجوع للقسم</a></p></div></div>';
     var body = t.video
-      ? videoBlock('aiVideo', t.video, t.poster || '', t.name + ' — ' + (t.latin || ''))
+      ? videoBlock('aiVideo', mediaURL(t.video, 'v'), mediaURL(t.poster, 'pv'), t.name + ' — ' + (t.latin || ''), t.caption, t.portrait)
       : '<div class="card"><h3>الفيديو لسه بيتجهز</h3><p>شرح «' + esc(t.name) + '» بيتصور دلوقتي، وأول ما يخلص هيتحط هنا.</p></div>';
     return '<div class="wrap page"><div class="sec-title"><h2>' + esc(t.name) + ' — ' + esc(t.latin || '') + '</h2></div>' +
       '<p class="note">' + esc(t.desc) + '</p>' + body +
@@ -265,11 +265,12 @@
     return url + (url.indexOf('?') < 0 ? '?' + key + '=' + MEDIA_V : '');
   }
 
-  function videoBlock(id, src, poster, title) {
-    return '<section class="video" id="' + id + '" data-src="' + esc(src) +
+  function videoBlock(id, src, poster, title, cap, portrait) {
+    return '<section class="video' + (portrait ? ' video--portrait' : '') + '" id="' + id + '" data-src="' + esc(src) +
       '" data-poster="' + esc(poster) + '" hidden>' +
       '<h2 class="video__title">' + rich(title) + '</h2>' +
       '<div class="video__frame"><video controls playsinline preload="none"></video></div>' +
+      (cap ? '<p class="note">' + esc(cap) + '</p>' : '') +
       '</section>';
   }
 

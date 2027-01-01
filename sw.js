@@ -1,5 +1,5 @@
 /* علمني شكرا — service worker: يخلي التطبيق يفتح من غير نت، وبيوصل التحديثات فورًا */
-var VERSION = 'ilmni-v2';
+var VERSION = 'ilmni-v3';
 var CORE = [
   './', './index.html', './styles.css', './app-shell.css',
   './data.js', './app-data.js', './app.js', './app-shell.js',
