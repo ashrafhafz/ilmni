@@ -41,7 +41,10 @@
       video: 'video/claude-film.mp4', poster: 'video/claude-film.jpg',
       portrait: true,
       caption: 'أربع دقايق على شاشة الموبايل: إزاي تسأله صح، وترفع ملف أو صورة، وتلمّ شغل موضوع واحد في مشروع — من أول سؤال لحد نتيجة تستخدمها.' },
-    { slug: 'chatgpt', name: 'شات جي بي تي', latin: 'ChatGPT', desc: 'المساعد اليومي: تلخيص، صور، وتدريب.', status: 'soon', cls: 't', video: null, poster: null }
+    { slug: 'chatgpt', name: 'شات جي بي تي', latin: 'ChatGPT', desc: 'المساعد اليومي: تلخيص، صور، وتدريب.', status: 'ready', cls: 't',
+      video: 'video/chatgpt-film.mp4', poster: 'video/chatgpt-film.jpg',
+      portrait: true,
+      caption: 'أربع دقايق على شاشة الموبايل: حسابك، وأول سؤال، وأسلوبك في الكلام، وملفاتك في مكان واحد — لحد ما يبقى مساعدك اليومي.' }
   ];
 
   window.ILMNI_APP = { subjects: subjects, ai: ai, svg: svg };
