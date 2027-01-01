@@ -238,8 +238,8 @@
     return '<div class="wrap page"><div class="sec-title"><h2>برامج الذكاء الاصطناعي</h2></div>' +
       '<p class="note">شرح عملي لكل أداة على شاشة الموبايل: إزاي تكتب الطلب، وإزاي تطلع نتيجة تستخدمها في المدرسة والشغل.</p>' +
       '<div class="ai-list">' + cards + '</div>' +
-      '<div class="card" style="margin-top:18px"><h3>فيديو جيمني نزل</h3>' +
-      '<p>شرح جيمني بقى متاح وتقدر تتفرج عليه من غير ما تنزل حاجة. كلود وشات جي بي تي بعدهم، وأول ما يخلصوا هيتحطوا هنا.</p>' +
+      '<div class="card" style="margin-top:18px"><h3>فيديوهات جيمني وكلود نزلت</h3>' +
+      '<p>شرح جيمني وشرح كلود بقوا متاحين وتقدر تتفرج عليهم من غير ما تنزل حاجة. شات جي بي تي بعده، وأول ما يخلص هيتحط هنا.</p>' +
       '<p class="note">محتاج أداة معينة؟ <a href="' + WHATSAPP + '" target="_blank" rel="noopener">كلّمني على واتساب</a> وأضيفها للقسم.</p></div>' +
       '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/">رجوع للرئيسية</a></p></div>';
   }

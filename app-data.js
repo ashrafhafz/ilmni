@@ -37,7 +37,10 @@
       video: 'video/gemini-film.mp4', poster: 'video/gemini-film.jpg',
       portrait: true,
       caption: 'خمس دقايق على شاشة الموبايل: إزاي تحوّل طلب عام لرد مفيد، وتطلع مستند جاهز تسلّمه — من أول سؤال لحد الملف.' },
-    { slug: 'claude', name: 'كلود', latin: 'Claude', desc: 'من الكلام للكود، والملفات الطويلة.', status: 'soon', cls: 'c', video: null, poster: null },
+    { slug: 'claude', name: 'كلود', latin: 'Claude', desc: 'من الكلام للكود، والملفات الطويلة.', status: 'ready', cls: 'c',
+      video: 'video/claude-film.mp4', poster: 'video/claude-film.jpg',
+      portrait: true,
+      caption: 'أربع دقايق على شاشة الموبايل: إزاي تسأله صح، وترفع ملف أو صورة، وتلمّ شغل موضوع واحد في مشروع — من أول سؤال لحد نتيجة تستخدمها.' },
     { slug: 'chatgpt', name: 'شات جي بي تي', latin: 'ChatGPT', desc: 'المساعد اليومي: تلخيص، صور، وتدريب.', status: 'soon', cls: 't', video: null, poster: null }
   ];
 
