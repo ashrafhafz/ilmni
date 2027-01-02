@@ -229,7 +229,7 @@
 
   function aiPage() {
     var cards = APP.ai.map(function (t) {
-      var body = '<span class="ai-card__lg ' + t.cls + '">' + esc((t.latin || t.name).charAt(0)) + '</span>' +
+      var body = '<span class="ai-card__lg ' + t.cls + '">' + esc(t.glyph || (t.latin || t.name).charAt(0)) + '</span>' +
         '<span class="ai-card__tx"><b>' + esc(t.name) + (t.latin ? ' — ' + esc(t.latin) : '') + '</b><span>' + esc(t.desc) + '</span></span>' +
         aiStatusBadge(t);
       return t.video ? '<a class="ai-card" href="#/ai/' + t.slug + '">' + body + '</a>'
@@ -238,8 +238,8 @@
     return '<div class="wrap page"><div class="sec-title"><h2>برامج الذكاء الاصطناعي</h2></div>' +
       '<p class="note">شرح عملي لكل أداة على شاشة الموبايل: إزاي تكتب الطلب، وإزاي تطلع نتيجة تستخدمها في المدرسة والشغل.</p>' +
       '<div class="ai-list">' + cards + '</div>' +
-      '<div class="card" style="margin-top:18px"><h3>التلات شروحات نزلت</h3>' +
-      '<p>جيمني وكلود وشات جي بي تي بقوا متاحين كاملين، وتقدر تتفرج على أي واحد فيهم من غير ما تنزل حاجة. القسم هيكبر بأدوات تانية، ولو محتاج أداة معينة كلّمني.</p>' +
+      '<div class="card" style="margin-top:18px"><h3>تلات أدوات ودرس برومبت</h3>' +
+      '<p>جيمني وكلود وشات جي بي تي بقوا متاحين كاملين، وجنبهم درس «إزاي تكتب برومبت صح» اللي ينفع مع التلاتة. القسم هيكبر بأدوات تانية، ولو محتاج أداة معينة كلّمني.</p>' +
       '<p class="note">محتاج أداة معينة؟ <a href="' + WHATSAPP + '" target="_blank" rel="noopener">كلّمني على واتساب</a> وأضيفها للقسم.</p></div>' +
       '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/">رجوع للرئيسية</a></p></div>';
   }
@@ -251,7 +251,7 @@
     var body = t.video
       ? videoBlock('aiVideo', mediaURL(t.video, 'v'), mediaURL(t.poster, 'pv'), t.name + ' — ' + (t.latin || ''), t.caption, t.portrait)
       : '<div class="card"><h3>الفيديو لسه بيتجهز</h3><p>شرح «' + esc(t.name) + '» بيتصور دلوقتي، وأول ما يخلص هيتحط هنا.</p></div>';
-    return '<div class="wrap page"><div class="sec-title"><h2>' + esc(t.name) + ' — ' + esc(t.latin || '') + '</h2></div>' +
+    return '<div class="wrap page"><div class="sec-title"><h2>' + esc(t.name) + (t.latin ? ' — ' + esc(t.latin) : '') + '</h2></div>' +
       '<p class="note">' + esc(t.desc) + '</p>' + body +
       '<p style="margin-top:22px"><a class="btn btn--small btn--ghost" style="color:#0b2545;border-color:#0b2545" href="#/ai">رجوع للقسم</a></p></div>';
   }

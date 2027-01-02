@@ -57,6 +57,7 @@
 .ai-card__lg.g{background:linear-gradient(150deg,#1a73e8,#4285f4)}
 .ai-card__lg.c{background:linear-gradient(150deg,#b8613a,#d97757)}
 .ai-card__lg.t{background:linear-gradient(150deg,#0b6b52,#10a37f)}
+.ai-card__lg.p{background:linear-gradient(150deg,#a97612,#d8ab45); font-size:1.15rem}
 .ai-card__tx{flex:1; min-width:0}
 .ai-card__tx b{display:block; font-size:1.02rem; font-weight:900; color:var(--navy); line-height:1.5}
 .ai-card__tx span{display:block; font-size:.76rem; color:var(--muted); font-weight:700; line-height:1.55}

@@ -44,7 +44,12 @@
     { slug: 'chatgpt', name: 'شات جي بي تي', latin: 'ChatGPT', desc: 'المساعد اليومي: تلخيص، صور، وتدريب.', status: 'ready', cls: 't',
       video: 'video/chatgpt-film.mp4', poster: 'video/chatgpt-film.jpg',
       portrait: true,
-      caption: 'أربع دقايق على شاشة الموبايل: حسابك، وأول سؤال، وأسلوبك في الكلام، وملفاتك في مكان واحد — لحد ما يبقى مساعدك اليومي.' }
+      caption: 'أربع دقايق على شاشة الموبايل: حسابك، وأول سؤال، وأسلوبك في الكلام، وملفاتك في مكان واحد — لحد ما يبقى مساعدك اليومي.' },
+    { slug: 'prompt', name: 'إزاي تكتب برومبت صح', latin: '', desc: 'الدرس اللي ينفع مع التلات أدوات: خمس حاجات لازم تكون في طلبك.', status: 'ready', cls: 'p',
+      glyph: '✎',
+      video: 'video/prompt-film.mp4', poster: 'video/prompt-film.jpg',
+      portrait: true,
+      caption: 'تلات دقايق على شاشة الموبايل: الخمس حاجات اللي أي برومبت محتاجها — مين، وعايز إيه، والمستوى، والشكل، ومثال — ونفس السؤال مرتين عشان تفرق بنفسك، وخطة درس جاهزة تاخدها وتنفّذها.' }
   ];
 
   window.ILMNI_APP = { subjects: subjects, ai: ai, svg: svg };
